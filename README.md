@@ -1,16 +1,53 @@
-# React + Vite
+# Study Timer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A desktop application designed to help you manage your study sessions effectively. Built with Electron, React, and Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Study Timer:** Track your study sessions with a focused timer.
+- **Analytics:** View weekly and monthly charts of your study time.
+- **Customizable:** Manage subject priorities and track time per subject.
+- **Local Database:** Uses SQLite (`better-sqlite3`) to store your study data securely on your local machine.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, Tailwind CSS, Lucide React, Zustand (State Management), Recharts (Data Visualization)
+- **Desktop Environment:** Electron, Node.js
+- **Database:** `better-sqlite3`
+- **Build Tools:** Vite, electron-builder
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- npm (comes with Node.js)
+
+### Installation
+
+1. Clone the repository and navigate into the project directory.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Rebuild native dependencies (required for `better-sqlite3` in Electron):
+   ```bash
+   npm run rebuild
+   ```
+
+### Running Locally
+
+To start the application in development mode (runs Vite dev server and Electron concurrently):
+
+```bash
+npm run dev
+```
+
+### Building for Production
+
+To build the executable for your platform (Windows: NSIS installer):
+
+```bash
+npm run build
+```
+The output will be available in the `release` directory.
